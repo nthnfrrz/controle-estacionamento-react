@@ -1,3 +1,5 @@
+import { listarReservas } from '../models/reservaModel';
+
 const ListaVagas = () => {
   return (
     <main className="conteudo-largo">
