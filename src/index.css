@@ -1,0 +1,262 @@
+/* Estilos gerais */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F1F2F7;
+    color: #181A27;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #181A27;
+    color: #FFFFFF;
+    padding: 16px 32px;
+    border-bottom: 4px solid #5C5CFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: #5C5CFF;
+}
+
+nav a.ativo {
+    font-weight: bold;
+    padding-bottom: 4px;
+    border-bottom: 3px solid #5C5CFF;
+}
+
+nav a.ativo:hover {
+    text-decoration: none;
+}
+
+/* Conteúdo principal e formulário */
+main {
+    max-width: 640px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+main h2 {
+    color: #2B2F47;
+}
+
+form {
+    background-color: #FFFFFF;
+    border: 1px solid #DCDEEA;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+fieldset {
+    border: 1px solid #DCDEEA;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 0 0 20px 0;
+}
+
+legend {
+    color: #2B2F47;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.campo label {
+    color: #2B2F47;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.campo input,
+.campo select {
+    padding: 10px;
+    border: 1px solid #DCDEEA;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #181A27;
+}
+
+.campo input::placeholder {
+    color: #9196AD;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #5C5CFF;
+    outline: 2px solid #5C5CFF;
+}
+
+/* Botão principal */
+.botao-principal {
+    width: 100%;
+    padding: 12px;
+    background-color: #5C5CFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.botao-principal:hover {
+    background-color: #2B2F47;
+}
+
+/* Tabela de vagas cadastradas */
+.conteudo-largo {
+    max-width: 1000px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border: 1px solid #DCDEEA;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #DCDEEA;
+}
+
+th {
+    background-color: #2B2F47;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background-color: #F1F2F7;
+}
+
+/* Botão de remover na tabela */
+.botao-remover {
+    padding: 6px 12px;
+    background-color: #FFFFFF;
+    color: #2B2F47;
+    border: 1px solid #DCDEEA;
+    border-radius: 6px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.botao-remover:hover {
+    background-color: #2B2F47;
+    color: #FFFFFF;
+}
+
+/* Vagas disponíveis */
+.grade-vagas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.cartao-vaga {
+    background-color: #FFFFFF;
+    border: 1px solid #DCDEEA;
+    border-top: 4px solid #5C5CFF;
+    border-radius: 8px;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation-name: fade-in;
+    animation-duration: 0.6s;
+}
+
+.cartao-vaga span {
+    color: #9196AD;
+    font-size: 12px;
+}
+
+.cartao-vaga strong {
+    color: #181A27;
+    font-size: 28px;
+}
+
+/* Animação de entrada dos cartões */
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Tabela com rolagem lateral quando não couber */
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+/* Ajustes para telas pequenas (celular) */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .grade-vagas {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
