@@ -1,13 +1,19 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
+import ListaVagas from './pages/ListaVagas';
+import CadastroReserva from './pages/CadastroReserva';
+import VagasDisponiveis from './pages/VagasDisponiveis';
 
 const App = () => {
   return (
-    <div>
+    <BrowserRouter>
       <Header />
-      <main>
-        <h2>Em construção</h2>
-      </main>
-    </div>
+      <Routes>
+        <Route path="/" element={<ListaVagas />} />
+        <Route path="/cadastro" element={<CadastroReserva />} />
+        <Route path="/disponiveis" element={<VagasDisponiveis />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 
